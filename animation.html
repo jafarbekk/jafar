@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная 8 — задания 1–3</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; line-height: 1.6; }
+        h2 { margin: 30px 0 15px; }
+        .row { display: flex; gap: 25px; flex-wrap: wrap; }
+
+        /* Задание 1: кнопки */
+        .b { padding: 15px 30px; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        .b1 { background-color: blue; transition: background-color 0.5s; }
+        .b1:hover { background-color: red; }
+        .b2 { background-color: green; }
+        .b2:active { transform: scale(0.9); }
+        .b3 { background-color: #168b76; transition: transform 0.3s ease; }
+        .b3:hover { transform: scale(1.15); }
+
+        /* Задание 2: карточки */
+        .c { width: 280px; padding: 15px; border-radius: 10px; box-shadow: 0 2px 10px #ccc;
+             transition: transform 0.3s, box-shadow 0.3s; }
+        .c:hover { transform: translateY(-10px); box-shadow: 0 8px 20px #999; }
+        .c .pic { overflow: hidden; border-radius: 8px; }
+        .c img { display: block; width: 100%; height: 180px; object-fit: cover; transition: transform 0.4s; }
+        .c:hover img { transform: scale(1.1); }
+
+        /* Задание 3: квадрат */
+        .box { width: 100px; height: 100px; background-color: blue;
+               animation: move 4s ease-in-out 3; }
+        .track { width: 100%; max-width: 600px; }
+        @keyframes move {
+            0%   { background-color: blue; transform: translateX(0) rotate(0deg); }
+            100% { background-color: red;  transform: translateX(500px) rotate(360deg); }
+        }
+        @media (max-width: 700px) { @keyframes move { 100% { background-color: red; transform: translateX(200px) rotate(360deg); } } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+    </style>
+</head>
+<body>
+    <h2>Задание 1. Кнопки</h2>
+    <div class="row">
+        <button class="b b1">Меняет цвет</button>
+        <button class="b b2">Уменьшается при нажатии</button>
+        <button class="b b3">Плавно увеличивается</button>
+    </div>
+
+    <h2>Задание 2. Карточки</h2>
+    <div class="row">
+        <div class="c"><div class="pic"><img src="images/creatine.svg" alt="Креатин"></div><h3>Креатин</h3><p>Сила и выносливость.</p></div>
+        <div class="c"><div class="pic"><img src="images/protein.svg" alt="Протеин"></div><h3>Протеин</h3><p>Белок для роста мышц.</p></div>
+        <div class="c"><div class="pic"><img src="images/bcaa.svg" alt="BCAA"></div><h3>BCAA</h3><p>Защита мышц.</p></div>
+    </div>
+
+    <h2>Задание 3. Анимация блока (3 повтора)</h2>
+    <div class="track"><div class="box"></div></div>
+</body>
+</html>
